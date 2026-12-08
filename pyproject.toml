@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmlab"
+version = "0.1.0"
+description = "Shared helpers for the Local LLM Engineering Course (hardware detection, measurement, VRAM estimation)."
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+
+[tool.setuptools]
+packages = ["llmlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA GPU",
+    "model: downloads or loads a real pretrained model",
+]

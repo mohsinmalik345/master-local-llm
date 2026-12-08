@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": null,
+  "dtype": "bf16",
+  "system": "You are a concise assistant.",
+  "prompts": [
+    "What is a KV cache? Answer in one sentence.",
+    "Name the capital of France and one fact about it."
+  ],
+  "max_new_tokens": 48,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "inspect_steps": 8,
+  "top_k_show": 5
+}

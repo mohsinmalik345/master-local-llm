@@ -1,0 +1,23 @@
+# Core course requirements (versions verified 2026-12-03 on the reference machine).
+# Install PyTorch FIRST for your platform (see ENVIRONMENT_SETUP.md) -- it is deliberately not listed here,
+# because `pip install torch` alone picks a CPU-only build on Windows.
+transformers>=5.25,<6
+accelerate>=1.16
+safetensors>=0.7
+huggingface_hub>=1.0
+tokenizers>=0.22
+numpy>=2.0
+psutil>=5.9
+gguf>=0.19
+datasets>=5.0
+peft>=0.22
+fastapi>=0.115
+uvicorn>=0.30
+httpx>=0.27
+pandas>=2.2
+matplotlib>=3.8
+streamlit>=1.40
+pytest>=8
+ollama>=0.6
+# bitsandbytes ships CUDA (Linux + Windows) and CPU wheels; on Apple Silicon support is limited -- skip it there.
+bitsandbytes>=0.50; sys_platform != "darwin"

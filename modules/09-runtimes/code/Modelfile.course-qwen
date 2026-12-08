@@ -1,0 +1,17 @@
+# Lesson 9.2 -- a custom Ollama model derived from qwen2.5:0.5b.
+# Build:  ollama create course-qwen -f modules/09-runtimes/code/Modelfile.course-qwen
+# Check:  ollama show course-qwen --modelfile
+# Remove: ollama rm course-qwen        (only removes this derived manifest; the shared weight blob stays)
+FROM qwen2.5:0.5b
+
+# Context window allocated when the model loads (KV cache is sized for this many tokens).
+PARAMETER num_ctx 8192
+# Deterministic defaults; any request can still override them in "options".
+PARAMETER temperature 0
+PARAMETER seed 42
+PARAMETER num_predict 256
+PARAMETER stop "<|im_end|>"
+
+# Replaces the base model's default system prompt ("You are Qwen, created by Alibaba Cloud...").
+SYSTEM """You are a concise assistant for the Local LLM Engineering course. Answer in at most three sentences."""
+# No TEMPLATE line: the ChatML template is inherited from qwen2.5:0.5b.

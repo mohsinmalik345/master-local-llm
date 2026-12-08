@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# large artifacts belong in ~/llm-lab (LLM_LAB_HOME), never in the course folder
+*.gguf
+*.safetensors
+*.bin
+*.pt
+results/

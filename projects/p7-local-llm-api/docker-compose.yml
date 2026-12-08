@@ -1,0 +1,32 @@
+# NOT run on the reference machine (Docker Desktop stopped). Requires NVIDIA Container Toolkit (Linux) or
+# Docker Desktop + WSL2 GPU support (Windows). Pin image tags/digests for reproducible deployments.
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda      # pin a build tag, e.g. server-cuda-b12952, or a digest
+    command: ["-m", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf", "-ngl", "99", "-c", "8192", "-np", "4",
+              "--host", "0.0.0.0", "--port", "8080", "--metrics"]
+    volumes: ["./models:/models:ro"]                    # model persistence: weights live outside the image
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      retries: 30
+    restart: unless-stopped
+  api:
+    build: .
+    environment:
+      P7_API_KEYS: ${P7_API_KEYS:?set P7_API_KEYS}
+      P7_MAX_CONCURRENCY: "4"
+      P7_DRAIN_TIMEOUT_S: "35"                          # >= max_tokens 1024 / ~30 tok/s (lesson 15.4)
+    ports: ["8000:8000"]
+    depends_on:
+      llama: {condition: service_healthy}
+    stop_grace_period: 40s                              # > P7_DRAIN_TIMEOUT_S so streams can drain
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus                              # pin a version tag in production
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]                      # Prometheus has no auth: keep it on localhost

@@ -1,0 +1,11 @@
+{
+  "backends": ["llama.cpp", "ollama", "transformers", "vllm"],
+  "max_tokens": 64,
+  "concurrency": [1, 2, 4],
+  "repeats": 3,
+  "context_per_request": 4096,
+  "llama_cpp": {"gguf": "qwen2.5-0.5b-instruct-q4_k_m.gguf", "port": 8091, "extra_args": ["-ngl", "all"]},
+  "ollama": {"url": "http://127.0.0.1:11434", "model": "qwen2.5:0.5b"},
+  "transformers": {"model": "Qwen/Qwen2.5-0.5B-Instruct", "dtype": "bf16"},
+  "vllm": {"url": "http://127.0.0.1:8000", "model": "Qwen/Qwen2.5-0.5B-Instruct"}
+}
